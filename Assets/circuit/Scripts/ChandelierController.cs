@@ -21,4 +21,9 @@ public class ChandelierController : MonoBehaviour
             audioSource.Play();
         }
     }
+
+    public void Start()
+    {
+        TurnOn();
+    }
 }
