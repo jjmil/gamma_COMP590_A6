@@ -10,6 +10,7 @@ public class DoorGrabController : MonoBehaviour
     public GameObject escapeMessage;
     public ExitDoorAnimator doorAnimator;
 
+    private bool unlocked = false;
     private bool escaped = false;
 
     private void OnEnable()
@@ -24,6 +25,11 @@ public class DoorGrabController : MonoBehaviour
             handGrabInteractable.WhenSelectingInteractorAdded.Action -= OnGrabbed;
     }
 
+    public void Unlock()
+    {
+        unlocked = true;
+    }
+
     private void OnGrabbed(HandGrabInteractor interactor)
     {
         if (escaped)
@@ -31,11 +37,11 @@ public class DoorGrabController : MonoBehaviour
 
         Debug.Log("Door grabbed!");
 
-        if (gameManager.completedPuzzles >= gameManager.totalPuzzles)
+        if (unlocked)
         {
             escaped = true;
             doorAnimator.OpenDoors();
-            escapeMessage.SetActive(true);
+            // escapeMessage.SetActive(true);
             gameManager.ShowWinScreen();
         }
         else

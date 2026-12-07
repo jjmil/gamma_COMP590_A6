@@ -5,6 +5,7 @@ public class GhostDisposal : MonoBehaviour
 {
     public GameObject trash;
     public GameManager gameManager;
+    public DoorGrabController doorControl;
 
     void Start()
     {
@@ -16,6 +17,7 @@ public class GhostDisposal : MonoBehaviour
         if (other == trash.GetComponent("CapsuleCollider"))
         {
             gameManager.CompletePuzzle("Ghost");
+            doorControl.Unlock();
             Destroy(gameObject);
         }
     }
