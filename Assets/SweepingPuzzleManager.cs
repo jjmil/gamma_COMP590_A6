@@ -8,6 +8,7 @@ public class SweepingPuzzleManager : MonoBehaviour
 
     public void CleanSplatter()
     {
+        gameManager.ChangeBudget(5);
         if (remainingSplatters <= 0)
             return;
 
@@ -18,7 +19,7 @@ public class SweepingPuzzleManager : MonoBehaviour
         if (remainingSplatters == 0)
         {
             Debug.Log("PUZZLE COMPLETE!");
-            gameManager.CompletePuzzle("Sweeping");
+            // gameManager.CompletePuzzle("Sweeping");
         }
     }
 }

@@ -7,6 +7,7 @@ public class BroomSweeper : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        // Adds to budget when splatter is cleaned
         if (other.CompareTag("Splatter"))
         {
             Destroy(other.gameObject);
