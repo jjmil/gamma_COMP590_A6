@@ -4,28 +4,51 @@ using System.Collections;
 
 public class HauntedPaintingHaptics : MonoBehaviour
 {
-    public float vibrationDuration = 0.3f;
-    public float vibrationStrength = 0.6f;
+    public float vibrationStrength = 1.0f;
+    public float refreshInterval = 1.0f;
 
-    public void PlayHaptics()
+    private Coroutine vibrationRoutine;
+
+    private OVRInput.Controller controllers =
+        OVRInput.Controller.LTouch | OVRInput.Controller.RTouch;
+
+    public void StartHaptics()
     {
-        StartCoroutine(VibrateControllers());
+        if (vibrationRoutine != null)
+        {
+            StopCoroutine(vibrationRoutine);
+        }
+
+        vibrationRoutine = StartCoroutine(KeepVibrating());
     }
 
-    private IEnumerator VibrateControllers()
+    private IEnumerator KeepVibrating()
     {
-        OVRInput.SetControllerVibration(
-            1f,
-            vibrationStrength,
-            OVRInput.Controller.LTouch | OVRInput.Controller.RTouch
-        );
+        while (true)
+        {
+            OVRInput.SetControllerVibration(
+                1f,
+                vibrationStrength,
+                controllers
+            );
 
-        yield return new WaitForSeconds(vibrationDuration);
+            yield return new WaitForSeconds(refreshInterval);
+        }
+    }
 
-        OVRInput.SetControllerVibration(
-            0f,
-            0f,
-            OVRInput.Controller.LTouch | OVRInput.Controller.RTouch
-        );
+    public void StopHaptics()
+    {
+        if (vibrationRoutine != null)
+        {
+            StopCoroutine(vibrationRoutine);
+            vibrationRoutine = null;
+        }
+
+        OVRInput.SetControllerVibration(0f, 0f, controllers);
+    }
+
+    private void OnDisable()
+    {
+        StopHaptics();
     }
 }

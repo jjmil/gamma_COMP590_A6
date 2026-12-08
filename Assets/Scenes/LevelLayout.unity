@@ -6557,7 +6557,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83e08e184f1b948b2ba504efdb7c7bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HauntedPaintingHaptics
-  vibrationDuration: 0.3
   vibrationStrength: 0.6
 --- !u!114 &511258352
 MonoBehaviour:
@@ -6586,7 +6585,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 511258351}
         m_TargetAssemblyTypeName: HauntedPaintingHaptics, Assembly-CSharp
-        m_MethodName: PlayHaptics
+        m_MethodName: StartHaptics
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6598,7 +6597,19 @@ MonoBehaviour:
         m_CallState: 2
   _whenUnselect:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 511258351}
+        m_TargetAssemblyTypeName: HauntedPaintingHaptics, Assembly-CSharp
+        m_MethodName: StopHaptics
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   _whenMove:
     m_PersistentCalls:
       m_Calls: []
