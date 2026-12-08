@@ -17,7 +17,10 @@ public class GhostDisposal : MonoBehaviour
         if (other == trash.GetComponent("CapsuleCollider"))
         {
             gameManager.CompletePuzzle("Ghost");
-            doorControl.Unlock();
+            if (doorControl)
+            {
+                doorControl.Unlock();
+            }
             Destroy(gameObject);
         }
     }
