@@ -8,6 +8,7 @@ public class SweepingPuzzleManager : MonoBehaviour
 
     public void CleanSplatter()
     {
+        gameManager.ChangeBudget(5);
         if (remainingSplatters <= 0)
             return;
 
