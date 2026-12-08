@@ -173,6 +173,11 @@ public class GameManager : MonoBehaviour
         Debug.Log("YOU ESCAPED! YOU WIN!");
     }
 
+    public void ResetSeconds()
+    {
+        timeRemaining = timeLimit;
+    }
+
     private void RestartGame()
     {
         SceneManager.LoadScene(

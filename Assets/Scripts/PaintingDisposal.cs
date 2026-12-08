@@ -7,6 +7,7 @@ public class PaintingDisposal : MonoBehaviour
     public GameObject trash;
     public GameObject ghost;
     public GameManager gameManager;
+    public AudioClip disposalSound;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -37,6 +38,7 @@ public class PaintingDisposal : MonoBehaviour
                 //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
                 gameManager.ChangeBudget(-100);
             }
+            trash.GetComponent<AudioSource>().PlayOneShot(disposalSound);
             Destroy(gameObject);
 
         }

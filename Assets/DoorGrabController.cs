@@ -9,6 +9,8 @@ public class DoorGrabController : MonoBehaviour
     public HandGrabInteractable handGrabInteractable;
     public GameObject escapeMessage;
     public ExitDoorAnimator doorAnimator;
+    public AudioSource audioSource;
+    public AudioClip doorSound;
 
     private bool unlocked = false;
     private bool escaped = false;
@@ -40,6 +42,7 @@ public class DoorGrabController : MonoBehaviour
         if (unlocked)
         {
             escaped = true;
+            audioSource.PlayOneShot(doorSound);
             doorAnimator.OpenDoors();
             // escapeMessage.SetActive(true);
             gameManager.ShowWinScreen();

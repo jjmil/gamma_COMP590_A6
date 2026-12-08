@@ -9,6 +9,7 @@ public class TutorialDoorGrabController : MonoBehaviour
     public ExitDoorAnimator doorAnimator;
     public AudioSource audioSource;
     public AudioClip doorSound;
+    public GameManager gameManager;
 
     private bool opened = false;
 
@@ -35,6 +36,7 @@ public class TutorialDoorGrabController : MonoBehaviour
         {
             opened = true;
             audioSource.PlayOneShot(doorSound);
+            gameManager.ResetSeconds();
             doorAnimator.OpenDoors();
         }
         else
