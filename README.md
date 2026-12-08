@@ -1,3 +1,5 @@
+The completed final project and its builds are on the "level-layout-with-main-menu" branch
+
 The completed escape room and its builds are on the "combine-everything" branch
 
 Links to assets used:
