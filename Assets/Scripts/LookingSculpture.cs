@@ -20,6 +20,7 @@ public class LookingSculpture : MonoBehaviour
         if (follow)
         {
             transform.LookAt(Camera.main.transform.position, -Vector3.up);
+            transform.Rotate(new Vector3(0, -90, 0));
         }
     }
 
