@@ -28,7 +28,7 @@ public class PaintingDisposal : MonoBehaviour
             if (haunted) {
                 ghost.SetActive(true);
                 gameManager.GhostStatus(true);
-                gameManager.CompletePuzzle("PaintDisposal");
+                gameManager.CompletePuzzle();
                 gameManager.ChangeBudget(50);
             }
             // Code to run after trashing incorrect painting

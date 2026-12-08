@@ -85,7 +85,7 @@ public class CircuitManager : MonoBehaviour
             puzzleSolved = true;
             Debug.Log("NAND circuit solved!");
             onPuzzleSolved?.Invoke();
-            gameManager.CompletePuzzle("Circuit");
+            gameManager.CompletePuzzle();
         }
     }
 }

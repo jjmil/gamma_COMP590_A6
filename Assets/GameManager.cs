@@ -8,7 +8,7 @@ public class GameManager : MonoBehaviour
 {
     public int totalPuzzles = 4;
     public int completedPuzzles = 0;
-    public TMP_Text scoreText;
+    public TMP_Text[] scoreTextArray;
 
     public float timeLimit = 600f;
     private float timeRemaining;
@@ -37,8 +37,13 @@ public class GameManager : MonoBehaviour
             timeRemaining = 0;
             gameOver = true;
 
-            scoreText.text = "YOU'RE FIRED!!!!";
-            Debug.Log("TIME'S UP! YOU LOST!");
+            foreach (TMP_Text scoreText in scoreTextArray)
+            {
+                scoreText.text = "YOU'RE FIRED!!!!";
+                scoreText.color = Color.red;
+                Debug.Log("TIME'S UP! YOU LOST!");
+            }
+            
 
             Invoke(nameof(RestartGame), 5f);
             return;
@@ -47,13 +52,13 @@ public class GameManager : MonoBehaviour
         UpdateScoreboard();
     }
 
-    public void CompletePuzzle(string puzzleID)
+    public void CompletePuzzle()
     {
         if (!gameStarted || gameOver)
             return;
 
-        if (!completedPuzzleIDs.Add(puzzleID))
-            return;
+        //if (!completedPuzzleIDs.Add(puzzleID))
+        //    return;
 
         completedPuzzles++;
 
@@ -74,9 +79,27 @@ public class GameManager : MonoBehaviour
 
     private void UpdateScoreboard()
     {
-        string exitStatus = completedPuzzles >= totalPuzzles
-            ? "EXIT UNLOCKED"
-            : "EXIT LOCKED";
+        string exitStatus = "";
+        if (completedPuzzles < 2)
+        {
+            exitStatus = "DOOR 1 LOCKED";
+        }
+        else if (completedPuzzles < 4)
+        {
+            exitStatus = "DOOR 1 UNLOCKED";
+        }
+        else if (completedPuzzles < 6)
+        {
+            exitStatus = "DOOR 2 UNLOCKED";
+        }
+        else if (completedPuzzles < 8)
+        {
+            exitStatus = "DOOR 3 UNLOCKED";
+        }
+        else if (completedPuzzles >= 8)
+        {
+            exitStatus = "EXIT UNLOCKED";
+        }
 
         //int minutes = Mathf.FloorToInt(timeRemaining / 60*60);
         //int seconds = Mathf.FloorToInt(timeRemaining % 60);
@@ -87,25 +110,32 @@ public class GameManager : MonoBehaviour
         string timer = "$" + seconds.ToString();
         string ghostWarning = ghostPresent ? "WARNING: PARANORMAL PRESENCE DETECTED\n" +
             "BUDGET WILL BE DEDUCTED UNTIL CONDITIONS IMPROVE\n" : "";
-        scoreText.text = ghostWarning + "TASKS COMPLETED\n"
-            + completedPuzzles + " / " + totalPuzzles
-            + "\n\nBUDGET REMAINING\n" + timer
-            + "\n\n" + exitStatus;
+
+        //scoreText.text = ghostWarning + "TASKS COMPLETED\n"
+        //    + completedPuzzles + " / " + totalPuzzles
+        //    + "\n\nBUDGET REMAINING\n" + timer
+        //    + "\n\n" + exitStatus;
         if (ghostPresent)
         {
-            scoreText.text = ghostWarning
+            foreach (TMP_Text scoreText in scoreTextArray)
+            {
+                scoreText.text = ghostWarning
             + "\nBUDGET REMAINING\n" + timer
             + "\n\n";
-            scoreText.color = Color.red;
-            scoreText.fontSize = 24;
+                scoreText.color = Color.red;
+                scoreText.fontSize = 24;
+            }
         }
         else
         {
-            scoreText.text = "TASKS COMPLETED\n"
+            foreach (TMP_Text scoreText in scoreTextArray)
+            {
+                scoreText.text = "TASKS COMPLETED\n"
             + completedPuzzles + " / " + totalPuzzles
             + "\n\nBUDGET REMAINING\n" + timer
             + "\n\n" + exitStatus;
-            scoreText.color = Color.green;
+                scoreText.color = Color.green;
+            }
         }
     }
 
@@ -117,7 +147,28 @@ public class GameManager : MonoBehaviour
 
         gameOver = true;
 
-        scoreText.text = "YOU ESCAPED!\n\nYOU WIN!";
+        int seconds = Mathf.FloorToInt(timeRemaining / 60 * 60);
+        string timer = "$" + seconds.ToString();
+        foreach (TMP_Text scoreText in scoreTextArray)
+        {
+            if (seconds >= 700)
+            {
+                scoreText.text = "YOU MADE " + timer + "!\n\nYOU HAVE PROVEN YOURSELF TO BE A PERFECTLY SUBSERVIENT EMPLOYEE!";
+            }
+            else if (seconds >= 500)
+            {
+                scoreText.text = "YOU MADE " + timer + "!\n\nYOUR PERFORMANCE WAS ADEQUATE!";
+            }
+            else if (seconds >= 300)
+            {
+                scoreText.text = "YOU MADE " + timer + "!\n\nYOUR PERFORMANCE WAS PATHETIC!";
+            }
+            else if (seconds >= 300)
+            {
+                scoreText.text = "YOU MADE " + timer + "!\n\nPLEASE NEVER COME BACK!";
+            }
+
+        }
 
         Debug.Log("YOU ESCAPED! YOU WIN!");
     }
