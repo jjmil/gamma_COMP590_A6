@@ -12,6 +12,11 @@ public class GhostDisposal : MonoBehaviour
         gameObject.SetActive(false);
     }
 
+    private void Update()
+    {
+        gameManager.ChangeBudget(-Time.deltaTime*2);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other == trash.GetComponent("CapsuleCollider"))
@@ -21,6 +26,8 @@ public class GhostDisposal : MonoBehaviour
             {
                 doorControl.Unlock();
             }
+            gameManager.ChangeBudget(50);
+            gameManager.GhostStatus(false);
             Destroy(gameObject);
         }
     }

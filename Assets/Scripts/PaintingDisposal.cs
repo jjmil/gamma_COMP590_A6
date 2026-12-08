@@ -24,16 +24,21 @@ public class PaintingDisposal : MonoBehaviour
     {
         if (other == trash.GetComponent("CapsuleCollider"))
         {
+            // Code to run after trashing correct painting
             if (haunted) {
                 ghost.SetActive(true);
+                gameManager.GhostStatus(true);
                 gameManager.CompletePuzzle("PaintDisposal");
-                Destroy(gameObject);
+                gameManager.ChangeBudget(50);
             }
+            // Code to run after trashing incorrect painting
             else
             {
-                SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                //SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+                gameManager.ChangeBudget(-100);
             }
-            
+            Destroy(gameObject);
+
         }
     }
 }

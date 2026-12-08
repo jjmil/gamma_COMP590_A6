@@ -14,6 +14,7 @@ public class GameManager : MonoBehaviour
     private float timeRemaining;
     private bool gameStarted = false;
     private bool gameOver = false;
+    private bool ghostPresent = false;
 
     private HashSet<string> completedPuzzleIDs = new HashSet<string>();
 
@@ -36,7 +37,7 @@ public class GameManager : MonoBehaviour
             timeRemaining = 0;
             gameOver = true;
 
-            scoreText.text = "TIME'S UP!\n\nYOU LOST!";
+            scoreText.text = "YOU'RE FIRED!!!!";
             Debug.Log("TIME'S UP! YOU LOST!");
 
             Invoke(nameof(RestartGame), 5f);
@@ -61,22 +62,51 @@ public class GameManager : MonoBehaviour
         UpdateScoreboard();
     }
 
+    public void ChangeBudget(float amount)
+    {
+        timeRemaining += amount;
+    }
+
+    public void GhostStatus(bool present)
+    {
+        ghostPresent = present;
+    }
+
     private void UpdateScoreboard()
     {
         string exitStatus = completedPuzzles >= totalPuzzles
             ? "EXIT UNLOCKED"
             : "EXIT LOCKED";
 
-        int minutes = Mathf.FloorToInt(timeRemaining / 60);
-        int seconds = Mathf.FloorToInt(timeRemaining % 60);
+        //int minutes = Mathf.FloorToInt(timeRemaining / 60*60);
+        //int seconds = Mathf.FloorToInt(timeRemaining % 60);
+        int seconds = Mathf.FloorToInt(timeRemaining / 60 * 60);
 
-        string timer = minutes.ToString("00") + ":"
-            + seconds.ToString("00");
-
-        scoreText.text = "TASKS COMPLETED\n"
+        //string timer = minutes.ToString("00") + ":"
+        //+ seconds.ToString("00");
+        string timer = "$" + seconds.ToString();
+        string ghostWarning = ghostPresent ? "WARNING: PARANORMAL PRESENCE DETECTED\n" +
+            "BUDGET WILL BE DEDUCTED UNTIL CONDITIONS IMPROVE\n" : "";
+        scoreText.text = ghostWarning + "TASKS COMPLETED\n"
             + completedPuzzles + " / " + totalPuzzles
-            + "\n\nTIME REMAINING\n" + timer
+            + "\n\nBUDGET REMAINING\n" + timer
             + "\n\n" + exitStatus;
+        if (ghostPresent)
+        {
+            scoreText.text = ghostWarning
+            + "\nBUDGET REMAINING\n" + timer
+            + "\n\n";
+            scoreText.color = Color.red;
+            scoreText.fontSize = 24;
+        }
+        else
+        {
+            scoreText.text = "TASKS COMPLETED\n"
+            + completedPuzzles + " / " + totalPuzzles
+            + "\n\nBUDGET REMAINING\n" + timer
+            + "\n\n" + exitStatus;
+            scoreText.color = Color.green;
+        }
     }
 
     public void ShowWinScreen()
