@@ -163,7 +163,7 @@ public class GameManager : MonoBehaviour
             {
                 scoreText.text = "YOU MADE " + timer + "!\n\nYOUR PERFORMANCE WAS PATHETIC!";
             }
-            else if (seconds >= 300)
+            else
             {
                 scoreText.text = "YOU MADE " + timer + "!\n\nPLEASE NEVER COME BACK!";
             }
