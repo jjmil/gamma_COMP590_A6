@@ -7,6 +7,8 @@ public class TutorialDoorGrabController : MonoBehaviour
     public TutorialInstructions tutorialInstructions;
     public HandGrabInteractable handGrabInteractable;
     public ExitDoorAnimator doorAnimator;
+    public AudioSource audioSource;
+    public AudioClip doorSound;
 
     private bool opened = false;
 
@@ -32,6 +34,7 @@ public class TutorialDoorGrabController : MonoBehaviour
         if (tutorialInstructions.IsTutorialComplete())
         {
             opened = true;
+            audioSource.PlayOneShot(doorSound);
             doorAnimator.OpenDoors();
         }
         else

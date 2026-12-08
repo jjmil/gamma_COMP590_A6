@@ -6,6 +6,7 @@ public class TutorialPaintingDisposal : MonoBehaviour
     public GameObject trash;
     public GameObject ghost;
     public TutorialInstructions tutorialInstructions;
+    public AudioClip disposalSound;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -23,6 +24,7 @@ public class TutorialPaintingDisposal : MonoBehaviour
             }
 
             tutorialInstructions.PaintingDisposed(haunted);
+            trash.GetComponent<AudioSource>().PlayOneShot(disposalSound);
             Destroy(gameObject);
         }
     }
