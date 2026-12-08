@@ -8621,7 +8621,6 @@ GameObject:
   - component: {fileID: 2091231435}
   - component: {fileID: 2091231432}
   - component: {fileID: 2091231433}
-  - component: {fileID: 2091231434}
   - component: {fileID: 2091231436}
   - component: {fileID: 2091231437}
   m_Layer: 0
@@ -8697,22 +8696,6 @@ MonoBehaviour:
   _kinematicWhileSelected: 1
   _throwWhenUnselected: 1
   _forceKinematicDisabled: 0
---- !u!114 &2091231434
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2091231430}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: feaeaa8868ef84b91ad0977d2a6a4818, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DoorGrabController
-  gameManager: {fileID: 0}
-  handGrabInteractable: {fileID: 376481974}
-  escapeMessage: {fileID: 0}
-  doorAnimator: {fileID: 1328859564}
 --- !u!65 &2091231435
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -8749,7 +8732,7 @@ MonoBehaviour:
   tutorialInstructions: {fileID: 144421042}
   handGrabInteractable: {fileID: 376481974}
   doorAnimator: {fileID: 1328859564}
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 2091231437}
   doorSound: {fileID: 8300000, guid: ca15ca472e74448b6b08a692b3a37cf3, type: 3}
 --- !u!82 &2091231437
 AudioSource:
