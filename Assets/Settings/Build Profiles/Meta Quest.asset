@@ -246,6 +246,10 @@ MonoBehaviour:
         2}'
     - line: '|   - {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b,
         type: 3}'
+    - line: '|   - {fileID: -1716792333690994231, guid: 9df47c3619171d647a7a2392289a1989,
+        type: 2}'
+    - line: '|   - {fileID: -2666983281436642745, guid: 99871de2e48d96744a9080c2330c61d7,
+        type: 2}'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
     - line: '|   xboxOneDisableKinectGpuReservation: 1'
