@@ -178,7 +178,7 @@ public class GameManager : MonoBehaviour
         timeRemaining = timeLimit;
     }
 
-    private void RestartGame()
+    public void RestartGame()
     {
         SceneManager.LoadScene(
             SceneManager.GetActiveScene().buildIndex

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DevAgentSettings
   m_EditorClassIdentifier: Meta.XR.ImmersiveDebugger.DevAgent::Meta.XR.ImmersiveDebugger.DevAgent.RuntimeSettings
   enabled: 0
-  serverAddress: 10.23.7.45
+  serverAddress: 192.168.1.245
   serverPort: 48735
   useVoiceSdkForInput: 0
   witConfiguration: {fileID: 0}
